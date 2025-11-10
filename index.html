@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Food Delivery — Behavioral Patterns (Observer • Strategy • Command)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --bg:#0b1020; --card:#141b3f; --border:#27305d; --txt:#eaf0ff; --muted:#aab3e8; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--txt); font-family: system-ui, Arial; }
+    header { padding: 1rem 1.25rem; background:#111735; border-bottom:1px solid var(--border);}
+    h1 { margin:0; font-size:1.15rem; }
+    .wrap { max-width:1100px; margin:0 auto; padding:1rem; }
+    .grid { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1rem; }
+    .card h2 { margin:.2rem 0 .5rem; font-size:1.05rem; }
+    .muted { color:var(--muted); font-size:.95rem; }
+    label { display:block; font-size:.9rem; margin:.4rem 0 .25rem; color:var(--muted); }
+    input, select { width:100%; padding:.5rem .6rem; border-radius:10px; border:1px solid var(--border); background:#10173b; color:var(--txt); }
+    .row { display:flex; gap:.5rem; }
+    .row > * { flex:1; }
+    button { cursor:pointer; border:1px solid #4151a6; background:#1b2560; color:var(--txt);
+             padding:.5rem .8rem; border-radius:10px; }
+    button:active { transform: translateY(1px); }
+    .log { white-space: pre-wrap; background:#0e1638; border:1px dashed #4151a6; border-radius:10px;
+           padding:.75rem; height:200px; overflow:auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .ok { color:#9ef7b3; } .warn { color:#ffd787; } .bad { color:#ff9b9b; }
+    footer { text-align:center; padding:1rem; opacity:.8; font-size:.85rem; }
+  </style>
+</head>
+<body>
+  <header><h1>Food Delivery App — Behavioral Design Patterns</h1></header>
+  <div class="wrap">
+    <div class="grid">
+      <!-- OBSERVER -->
+      <div class="card">
+        <h2>Observer — Restaurant ➜ Delivery Agents</h2>
+        <p class="muted">When a new order is placed, all subscribed delivery agents are notified.</p>
+        <div class="row">
+          <input id="agentName" placeholder="Agent name (e.g., Rahul)" />
+          <button id="btnAddAgent">Subscribe Agent</button>
+        </div>
+        <div class="row" style="margin-top:.5rem;">
+          <input id="orderItems" placeholder="Items (e.g., Paneer Roll, Coke)" />
+          <button id="btnNewOrder">Place Order (Notify)</button>
+        </div>
+      </div>
+
+      <!-- STRATEGY -->
+      <div class="card">
+        <h2>Strategy — Delivery Fee Calculation</h2>
+        <p class="muted">Choose fee strategy at runtime: Standard, Express, or Free Coupon.</p>
+        <label>Subtotal (₹)</label>
+        <input id="subTotal" type="number" min="0" value="350" />
+        <div class="row">
+          <div>
+            <label>Distance (km)</label>
+            <input id="distance" type="number" min="0" step="0.5" value="4" />
+          </div>
+          <div>
+            <label>Delivery Strategy</label>
+            <select id="strategy">
+              <option>Standard</option>
+              <option>Express</option>
+              <option>FreeCoupon</option>
+            </select>
+          </div>
+        </div>
+        <button id="btnCalcFee" style="margin-top:.6rem;">Calculate Fee</button>
+      </div>
+
+      <!-- COMMAND -->
+      <div class="card">
+        <h2>Command — Order Actions (Undo/Redo)</h2>
+        <p class="muted">Actions are encapsulated as commands: Place, Cancel, Track. Supports Undo/Redo.</p>
+        <div class="row">
+          <button id="cmdPlace">Place Order</button>
+          <button id="cmdCancel">Cancel Order</button>
+          <button id="cmdTrack">Track Order</button>
+        </div>
+        <div class="row" style="margin-top:.5rem;">
+          <button id="cmdUndo">Undo</button>
+          <button id="cmdRedo">Redo</button>
+        </div>
+      </div>
+
+      <!-- OUTPUT -->
+      <div class="card">
+        <h2>Output</h2>
+        <div id="log" class="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Demonstrates Observer, Strategy, and Command with OO concepts. 🚀</footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+
